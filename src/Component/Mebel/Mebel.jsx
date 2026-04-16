@@ -18,7 +18,7 @@ export default function Mebel() {
     const [mebel, setMebel] = useState([
         {
             id: 1,
-            img: `${img1}`,
+            img: `${img2}`,
             name: 'High-Back Bench',
             price: '$9,99'
         },
@@ -36,55 +36,55 @@ export default function Mebel() {
         },
         {
             id: 4,
-            img: `${img4}`,
+            img: `${img2}`,
             name: 'High-Back Bench',
             price: '$39,99'
         },
         {
             id: 5,
-            img: `${img5}`,
+            img: `${img2}`,
             name: 'High-Back Bench',
             price: '$9,99'
         },
         {
             id: 6,
-            img: `${img6}`,
+            img: `${img2}`,
             name: 'High-Back Bench',
             price: '$9,99'
         },
         {
             id: 7,
-            img: `${img7}`,
+            img: `${img2}`,
             name: 'High-Back Bench',
             price: '$9,99'
         },
         {
             id: 8,
-            img: `${img8}`,
+            img: `${img3}`,
             name: 'High-Back Bench',
             price: '$9,99'
         },
         {
             id: 9,
-            img: `${img9}`,
+            img: `${img3}`,
             name: 'High-Back Bench',
             price: '$9,99'
         },
         {
             id: 10,
-            img: `${img10}`,
+            img: `${img3}`,
             name: 'High-Back Bench',
             price: '$9,99'
         },
         {
             id: 11,
-            img: `${img11}`,
+            img: `${img3}`,
             name: 'High-Back Bench',
             price: '$9,99'
         },
         {
             id: 12,
-            img: `${img12}`,
+            img: `${img3}`,
             name: 'High-Back Bench',
             price: '$9,99'
         }
@@ -143,7 +143,7 @@ export default function Mebel() {
 
         setOpenEdit(false)
         setEditId(null)
-        
+
     }
 
 
@@ -151,65 +151,64 @@ export default function Mebel() {
 
     return (
         <>
-            <dialog open={openEdit} className="  ml-[550px]">
-                <div className=" flex flex-col gap-[20px] items-start p-[60px] shadow-2xl">
-                    <h1 className="text-start text-[30px] font-bold">Edit</h1>
-                    <input value={imgEdit} onChange={(e) => setImgEdit(e.target.value)} className="border-[2px] border-[gray] py-[10px] px-[20px] w-[300px] rounded-[10px]" type="text" name="" id="" placeholder="image" />
-                    <input value={nameEdit} onChange={(e) => setNameEdit(e.target.value)} className="border-[2px] border-[gray] py-[10px] px-[20px] w-[300px] rounded-[10px]" type="text" name="" id="" placeholder="name" />
-                    <input value={priceEdit} onChange={(e) => setPriceEdit(e.target.value)} className="border-[2px] border-[gray] py-[10px] px-[20px] w-[300px] rounded-[10px]" type="text" name="" id="" placeholder="price" />
-                    <div className="flex  ml-[130px] gap-[10px]">
-                        <button onClick={() => setOpenEdit(false)} className="px-[20px] py-[8px] rounded-[10px] bg-[#008062] text-[white] font-bold">cancel</button>
-                        <button onClick={updateMebel} className="px-[20px] py-[8px] rounded-[10px] bg-[#008062] text-[white] font-bold">edit</button>
-                    </div>
-                </div>
-            </dialog>
-
-
-
-            <dialog open={open} className=" ml-[550px]">
-                <div className=" flex flex-col gap-[20px] items-start p-[60px] shadow-2xl">
-                    <h1 className="text-start text-[30px] font-bold">Add new</h1>
-                    <input value={img} onChange={(e) => setImg(e.target.value)} className="border-[2px] border-[gray] py-[10px] px-[20px] w-[300px] rounded-[10px]" type="text" name="" id="" placeholder="image" />
-                    <input value={name} onChange={(e) => setName(e.target.value)} className="border-[2px] border-[gray] py-[10px] px-[20px] w-[300px] rounded-[10px]" type="text" name="" id="" placeholder="name" />
-                    <input value={price} onChange={(e) => setPrice(e.target.value)} className="border-[2px] border-[gray] py-[10px] px-[20px] w-[300px] rounded-[10px]" type="text" name="" id="" placeholder="price" />
-                    <div className="flex  ml-[130px] gap-[10px]">
-                        <button onClick={() => setOpen(false)} className="px-[20px] py-[8px] rounded-[10px] bg-[#008062] text-[white] font-bold">cancel</button>
-                        <button onClick={() => addUser()} className="px-[20px] py-[8px] rounded-[10px] bg-[#008062] text-[white] font-bold">save</button>
-                    </div>
-                </div>
-            </dialog>
-            <div className="max-w-[1200px] m-auto mt-[40px]">
-                <button onClick={() => setOpen(true)} className="px-[30px] py-[12px] rounded-[10px] bg-[#008062] text-[white] font-bold">Add+</button>
-
-            </div>
-
-
-            <div className="flex justify-between items-center flex-wrap max-w-[1200px] m-auto">
-                {mebel.map((mebel) => (
-                    <div key={mebel.id} className="w-[310px] h-[278px] flex flex-col gap-[25px] my-[70px]">
-                        <div>
-                            <img className="w-[310px] h-[200px]" src={mebel.img} alt="" />
-                        </div>
-                        <div className="flex flex-col gap-[10px]">
-                            <div className="text-center flex flex-col ">
-                                <h3 className="text-[22px] font-bold text-[gray]">{mebel.name}</h3>
-                                <p className="text-[20px] font-bold">{mebel.price}</p>
-                            </div>
-                            <div className="flex items-center justify-end gap-[10px]">
-                                <button onClick={() => deleteUser(mebel.id)} className="py-[7px] px-[15px] rounded-[10px] bg-[red] text-[white]">Delete</button>
-                                <button onClick={() => openDialogEdit(mebel)} className="py-[7px] px-[15px] rounded-[10px] bg-[orange] text-[white]">Edit</button>
-                            </div>
+            <div className="bg-[#E9DBDB] pb-[40px] max-w-[1560px] m-auto">
+                <dialog open={openEdit} className="  ml-[550px]">
+                    <div className=" flex flex-col gap-[20px] items-start p-[60px] shadow-2xl">
+                        <h1 className="text-start text-[30px] font-bold">Edit</h1>
+                        <input value={imgEdit} onChange={(e) => setImgEdit(e.target.value)} className="border-[2px] border-[gray] py-[10px] px-[20px] w-[300px] rounded-[10px]" type="text" name="" id="" placeholder="image" />
+                        <input value={nameEdit} onChange={(e) => setNameEdit(e.target.value)} className="border-[2px] border-[gray] py-[10px] px-[20px] w-[300px] rounded-[10px]" type="text" name="" id="" placeholder="name" />
+                        <input value={priceEdit} onChange={(e) => setPriceEdit(e.target.value)} className="border-[2px] border-[gray] py-[10px] px-[20px] w-[300px] rounded-[10px]" type="text" name="" id="" placeholder="price" />
+                        <div className="flex  ml-[130px] gap-[10px]">
+                            <button onClick={() => setOpenEdit(false)} className="px-[20px] py-[8px] rounded-[10px] bg-[#008062] text-[white] font-bold">cancel</button>
+                            <button onClick={updateMebel} className="px-[20px] py-[8px] rounded-[10px] bg-[#008062] text-[white] font-bold">edit</button>
                         </div>
                     </div>
-                ))}
+                </dialog>
+
+
+
+                <dialog open={open} className=" ml-[550px]">
+                    <div className=" flex flex-col gap-[20px] items-start p-[60px] shadow-2xl">
+                        <h1 className="text-start text-[30px] font-bold">Add new</h1>
+                        <input value={img} onChange={(e) => setImg(e.target.value)} className="border-[2px] border-[gray] py-[10px] px-[20px] w-[300px] rounded-[10px]" type="text" name="" id="" placeholder="image" />
+                        <input value={name} onChange={(e) => setName(e.target.value)} className="border-[2px] border-[gray] py-[10px] px-[20px] w-[300px] rounded-[10px]" type="text" name="" id="" placeholder="name" />
+                        <input value={price} onChange={(e) => setPrice(e.target.value)} className="border-[2px] border-[gray] py-[10px] px-[20px] w-[300px] rounded-[10px]" type="text" name="" id="" placeholder="price" />
+                        <div className="flex  ml-[130px] gap-[10px]">
+                            <button onClick={() => setOpen(false)} className="px-[20px] py-[8px] rounded-[10px] bg-[#008062] text-[white] font-bold">cancel</button>
+                            <button onClick={() => addUser()} className="px-[20px] py-[8px] rounded-[10px] bg-[#008062] text-[white] font-bold">save</button>
+                        </div>
+                    </div>
+                </dialog>
+                <div className="max-w-[1200px] m-auto pt-[40px]">
+                    <button onClick={() => setOpen(true)} className="px-[30px] py-[12px] rounded-[10px] bg-[#008062] text-[white] font-bold">Add+</button>
+
+                </div>
+
+
+                <div className="flex justify-between items-center flex-wrap max-w-[1200px] m-auto h-[600px] overflow-y-scroll px-[50px]">
+                    {mebel.map((mebel) => (
+                        <div key={mebel.id} className="w-[310px] h-[278px] flex flex-col gap-[25px] my-[70px]">
+                            <div>
+                                <img className="w-[310px] h-[200px]" src={mebel.img} alt="" />
+                            </div>
+                            <div className="flex flex-col gap-[10px]">
+                                <div className="text-center flex flex-col ">
+                                    <h3 className="text-[22px] font-bold text-[gray]">{mebel.name}</h3>
+                                    <p className="text-[20px] font-bold">{mebel.price}</p>
+                                </div>
+                                <div className="flex items-center justify-end gap-[10px]">
+                                    <button onClick={() => deleteUser(mebel.id)} className="py-[7px] px-[15px] rounded-[10px] bg-[red] text-[white]">Delete</button>
+                                    <button onClick={() => openDialogEdit(mebel)} className="py-[7px] px-[15px] rounded-[10px] bg-[orange] text-[white]">Edit</button>
+                                </div>
+                            </div>
+                        </div>
+                    ))}
+
+
+                </div>
 
 
             </div>
-
-
-
-
-
         </>
     )
 }
